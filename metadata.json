@@ -1,0 +1,6 @@
+{
+  "name": "Авторлық құқық",
+  "description": "ЖИ арқылы жасалған контенттің авторлық құқығын тексеруге және этикалық/заңдық салдарларын модельдеуге арналған компьютерлік бағдарлама.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

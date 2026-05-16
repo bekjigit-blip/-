@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Individual user profile and settings",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "organization": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "role", "organization", "createdAt"]
+    },
+    "Audit": {
+      "title": "Copyright Audit",
+      "description": "A single copyright audit result",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string" },
+        "similarityScore": { "type": "number" },
+        "originalSource": { "type": "string" },
+        "isInfringement": { "type": "boolean" },
+        "legalRisk": { "type": "string" },
+        "transformationLevel": { "type": "number" },
+        "verdict": { "type": "string" },
+        "citations": { "type": "array", "items": { "type": "string" } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "type", "similarityScore", "isInfringement", "legalRisk", "transformationLevel", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Stores user profile information"
+    },
+    "/users/{userId}/audits/{auditId}": {
+      "schema": "Audit",
+      "description": "Stores individual audit history for a user"
+    }
+  }
+}

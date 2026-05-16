@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --color-nm-bg: #121214;
+  --color-nm-light: rgba(255, 255, 255, 0.03);
+  --color-nm-dark: rgba(0, 0, 0, 0.6);
+  
+  --shadow-nm-flat: -6px -6px 12px var(--color-nm-light), 6px 6px 12px var(--color-nm-dark);
+  --shadow-nm-flat-sm: -3px -3px 6px var(--color-nm-light), 3px 3px 6px var(--color-nm-dark);
+  --shadow-nm-inset: inset -4px -4px 8px var(--color-nm-light), inset 4px 4px 8px var(--color-nm-dark);
+}
+
+@layer base {
+  body {
+    background-color: #121214;
+    color: #e4e4e7;
+    @apply antialiased selection:bg-emerald-500/30 selection:text-emerald-200;
+  }
+  
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0c0c0e;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #27272a;
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3f3f46;
+  }
+}
+
+@utility nm-flat {
+  box-shadow: var(--shadow-nm-flat);
+  @apply bg-nm-bg border border-white/5;
+}
+
+@utility nm-flat-sm {
+  box-shadow: var(--shadow-nm-flat-sm);
+  @apply bg-nm-bg border border-white/5;
+}
+
+@utility nm-inset {
+  box-shadow: var(--shadow-nm-inset);
+  @apply bg-nm-bg border-none;
+}
+
+@utility nm-button {
+  box-shadow: var(--shadow-nm-flat);
+  @apply bg-nm-bg border border-white/5 transition-all duration-300 active:nm-inset active:scale-[0.98] hover:scale-[1.02] hover:border-emerald-500/20 active:border-transparent;
+}
+
+@media print {
+  nav, .fixed, .z-50, button, input, .feedback-modal, .mobile-only {
+    display: none !important;
+  }
+  
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .max-w-4xl {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .max-h-\[300px\], .overflow-y-auto {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .audit-report-title {
+    display: block !important;
+    margin-bottom: 20px;
+    font-size: 24pt;
+    font-weight: bold;
+    color: black;
+  }
+
+  .printable-only {
+    display: block !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
+
+.printable-only {
+  display: none;
+}
